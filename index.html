@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte: Inovação e Sustentabilidade</title>
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS E PALETA DE CORES --- */
+        :root {
+            --primary-color: #1b4332; /* Verde Floresta */
+            --secondary-color: #2d6a4f; /* Verde Médio */
+            --accent-color: #d4a373; /* Dourado/Safra */
+            --text-dark: #212529;
+            --text-light: #f8f9fa;
+            --bg-light: #f4f7f6;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER E NAVEGAÇÃO --- */
+        header {
+            background-color: var(--primary-color);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(27, 67, 50, 0.85), rgba(27, 67, 50, 0.95)), 
+                        url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 0 1rem;
+            margin-top: 60px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #ced4da;
+            margin-bottom: 2rem;
+        }
+
+        /* --- BOTÕES --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 0.75rem 2rem;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            background-color: #c29263;
+            transform: translateY(-2px);
+        }
+
+        /* --- SEÇÃO DO TEXTO / PILARES --- */
+        .content-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .grid-pilares {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border-top: 5px solid var(--secondary-color);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        /* --- TEXTO DE CONCLUSÃO INTERATIVO --- */
+        .conclusion-box {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 3rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .conclusion-box p {
+            font-size: 1.2rem;
+            max-width: 900px;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #112a20;
+            color: #adb5bd;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .content-section {
+                padding: 3rem 1rem;
+            }
+            .conclusion-box {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">Agro<span>Forte</span></div>
+            <button class="btn" id="btnContato">Fale Conosco</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Inovação, Responsabilidade e Desenvolvimento Sustentável</h1>
+            <p>O desenvolvimento socioeconômico do Brasil está, historicamente, atrelado à força do seu campo. Conheça a evolução do nosso agronegócio moderno.</p>
+            <a href="#pilares" class="btn">Explorar Pilares</a>
+        </div>
+    </section>
+
+    <main class="content-section" id="pilares">
+        <h2 class="section-title">O Tripé do Agro Moderno</h2>
+        
+        <div class="grid-pilares">
+            <div class="card">
+                <h3>1. Inovação Tecnológica</h3>
+                <p>A inovação surge como a principal ferramenta para conciliar o aumento da produção com a preservação ambiental. O uso de tecnologias como a agricultura de precisão, drones, inteligência artificial e biotecnologia permite monitorar safras em tempo real, otimizar recursos hídricos e reduzir defensivos químicos. A produtividade passa a ser medida pela eficiência por hectare, desmistificando a necessidade de expansão desenfreada.</p>
+            </div>
+
+            <div class="card">
+                <h3>2. Desenvolvimento Sustentável</h3>
+                <p>Adotar medidas sustentáveis — como a Integração Lavoura-Pecuária-Floresta (ILPF) e o manejo direto do solo — não é apenas um dever ético, mas uma estratégia de sobrevivência econômica. O mercado global, cada vez mais exigente, pune práticas negligentes e valoriza cadeias produtivas totalmente transparentes e ecologicamente viáveis.</p>
+            </div>
+
+            <div class="card">
+                <h3>3. Responsabilidade Social</h3>
+                <p>A responsabilidade social se faz urgente no cumprimento rigoroso das leis trabalhistas, no apoio às comunidades locais e no fortalecimento da agricultura familiar. Isso garante que a riqueza gerada no campo seja distribuída de forma justa, validando internacionalmente o produto brasileiro como um agente de transformação social.</p>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <p>O "agro forte" do século XXI não é aquele que esgota os recursos naturais para lucrar no presente, mas o que inova para garantir que as próximas gerações também possam produzir.</p>
+            <button class="btn" style="background-color: white; color: var(--primary-color);" onclick="mensagemInterativa()">Apoiar esta Causa</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AgroForte Sustentável. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Função simples para interatividade dos botões
+        function mensagemInterativa() {
+            alert("Obrigado pelo interesse! Juntos, promovemos um agronegócio mais forte, tecnológico e sustentável.");
+        }
+
+        document.getElementById('btnContato').addEventListener('click', function() {
+            alert("Área de contato em desenvolvimento. Entre em contato pelo e-mail: contato@agroforte.com");
+        });
+    </script>
+</body>
+</html>
